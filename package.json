@@ -1,0 +1,88 @@
+{
+  "name": "perimeter-notes",
+  "version": "1.0.1",
+  "description": "Заметки с месячным периметром и напоминаниями",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "postinstall": "node node_modules/electron/install.js && node scripts/generate-icons.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "server": "tsx src/server/index.ts",
+    "start:server": "npm run build && tsx src/server/index.ts",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:win:portable": "npm run build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^5.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6"
+  },
+  "build": {
+    "appId": "com.perimeter.notes",
+    "productName": "Perimeter Notes",
+    "directories": {
+      "output": "dist"
+    },
+    "icon": "resources/icons/app-512.png",
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icons/app-256.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Perimeter Notes"
+    },
+    "extraResources": [
+      {
+        "from": "node_modules/sql.js/dist/sql-wasm.wasm",
+        "to": "sql-wasm/sql-wasm.wasm"
+      },
+      {
+        "from": "resources/icons",
+        "to": "icons",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "overrides": {
+    "tar": ">=7.5.21",
+    "minimatch": ">=11.0.1"
+  },
+  "allowScripts": {
+    "electron@45.5.0": true,
+    "esbuild@0.25.12": true,
+    "sharp@0.35.6": true
+  }
+}
